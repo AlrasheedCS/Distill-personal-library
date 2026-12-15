@@ -1,5 +1,39 @@
 {
-  "choices": [],
+  "choices": [
+    {
+      "id": "a7bb923a-2973-498c-a8b6-7470d35a0b47",
+      "name": "Capture",
+      "type": "Template",
+      "command": true,
+      "templatePath": "system/templates/Quick capture form.md",
+      "fileNameFormat": {
+        "enabled": true,
+        "format": "{{DATE:YYYY-MM-DD HHmm}} {{VALUE:short title}}"
+      },
+      "discoverExistingNotesBeforeCreate": false,
+      "folder": {
+        "enabled": true,
+        "folders": [
+          "inbox/captures"
+        ],
+        "chooseWhenCreatingNote": false,
+        "createInSameFolderAsActiveFile": false,
+        "chooseFromSubfolders": false
+      },
+      "appendLink": false,
+      "copyLinkToClipboard": false,
+      "openFile": false,
+      "fileOpening": {
+        "location": "tab",
+        "direction": "vertical",
+        "mode": "default",
+        "focus": true
+      },
+      "fileExistsBehavior": {
+        "kind": "prompt"
+      }
+    }
+  ],
   "inputPrompt": "single-line",
   "persistInputPromptDrafts": true,
   "useSelectionAsCaptureValue": true,
@@ -13,10 +47,10 @@
   "announceUpdates": "major",
   "version": "2.33.1",
   "globalVariables": {},
-  "onePageInputEnabled": false,
+  "onePageInputEnabled": true,
   "disableOnlineFeatures": true,
   "enableUriCallbacks": false,
-  "enableRibbonIcon": false,
+  "enableRibbonIcon": true,
   "showCaptureNotification": true,
   "showInputCancellationNotification": false,
   "enableTemplatePropertyTypes": false,

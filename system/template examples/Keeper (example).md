@@ -1,4 +1,6 @@
 ---
+cssclasses:
+- note-keeper
 type: keeper
 area: Food
 kind: pick

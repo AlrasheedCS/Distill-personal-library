@@ -1,4 +1,6 @@
 ---
+cssclasses:
+- note-chat
 type: chat
 kind: chat
 depth: full
@@ -11,7 +13,9 @@ transcript: ''
 saved: '{{date:YYYY-MM-DD}}'
 chatgpt_project: ''
 pinned: false
-status: inbox
+active: false
+important: false
+status: distilled
 review: ''
 priority: ''
 topics: []
@@ -30,6 +34,8 @@ example: false
 **Turned into:** 
 
 ## Main insight
+
+%% The sentence you'd want to retrieve, in your own words; never a pasted quote. Keep the qualification that would change what you'd do; if an action was only reported by the assistant, say so. %%
 
 ## My highlights
 

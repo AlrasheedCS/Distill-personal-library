@@ -54,15 +54,15 @@
         },
         {
           "type": "note",
-          "path": "inbox/to sort.md"
+          "path": "inbox/Inbox.md"
         },
         {
           "type": "note",
-          "path": "ChatGPT home.md"
+          "path": "sources/chats/ChatGPT home.md"
         },
         {
           "type": "note",
-          "path": "Claude home.md"
+          "path": "sources/chats/Claude home.md"
         },
         {
           "type": "note",
@@ -175,15 +175,15 @@
         },
         {
           "type": "note",
-          "path": "inbox/to sort.md"
+          "path": "inbox/Inbox.md"
         },
         {
           "type": "note",
-          "path": "ChatGPT home.md"
+          "path": "sources/chats/ChatGPT home.md"
         },
         {
           "type": "note",
-          "path": "Claude home.md"
+          "path": "sources/chats/Claude home.md"
         },
         {
           "type": "note",
@@ -712,12 +712,12 @@
       "tag": false,
       "property": false
     },
-    "ChatGPT home.md": {
+    "sources/chats/ChatGPT home.md": {
       "folder": true,
       "tag": false,
       "property": false
     },
-    "Claude home.md": {
+    "sources/chats/Claude home.md": {
       "folder": true,
       "tag": false,
       "property": false

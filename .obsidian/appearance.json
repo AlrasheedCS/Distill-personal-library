@@ -5,5 +5,6 @@
   "accentColor": "#2f6fed",
   "enabledCssSnippets": [
     "distill"
-  ]
+  ],
+  "showRibbon": true
 }

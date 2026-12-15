@@ -1,7 +1,7 @@
 {
   "alwaysUpdateLinks": true,
   "newFileLocation": "folder",
-  "newFileFolderPath": "inbox",
+  "newFileFolderPath": "inbox/captures",
   "attachmentFolderPath": "system/attachments",
   "readableLineLength": true,
   "showLineNumber": false,
@@ -12,5 +12,39 @@
   "useMarkdownLinks": false,
   "promptDelete": true,
   "foldHeading": true,
-  "foldIndent": true
+  "foldIndent": true,
+  "userIgnoreFilters": [
+    "sources/chats/chatgpt/raw/",
+    "sources/chats/claude/raw/",
+    "sources/chats/grok/raw/",
+    "sources/searches/raw/",
+    "system/archive/",
+    "inbox/archive/"
+  ],
+  "mobilePullAction": "quickadd:choice:a7bb923a-2973-498c-a8b6-7470d35a0b47",
+  "mobileToolbarCommands": [
+    "editor:undo",
+    "editor:redo",
+    "quickadd:choice:a7bb923a-2973-498c-a8b6-7470d35a0b47",
+    "omnisearch:show-modal",
+    "editor:insert-wikilink",
+    "editor:insert-embed",
+    "editor:insert-tag",
+    "editor:attach-file",
+    "editor:set-heading",
+    "editor:toggle-bold",
+    "editor:toggle-italics",
+    "editor:toggle-strikethrough",
+    "editor:toggle-highlight",
+    "editor:toggle-code",
+    "editor:toggle-blockquote",
+    "editor:toggle-comments",
+    "editor:insert-link",
+    "editor:toggle-bullet-list",
+    "editor:toggle-numbered-list",
+    "editor:toggle-checklist-status",
+    "editor:indent-list",
+    "editor:unindent-list",
+    "editor:configure-toolbar"
+  ]
 }

@@ -16,7 +16,7 @@ if [ "${1:-}" = "snapshot" ]; then
   tool="${2:?tool name}"; msg="${3:?message}"
   g add -A
   if g diff --cached --quiet; then echo "Nothing to commit."; exit 0; fi
-  gone="$(g diff --cached --name-status -- keepers/ | grep -E '^(D|R)' || true)"
+  gone="$(g diff --cached --name-status -- shelves/keepers/ | grep -E '^(D|R)' || true)"
   if [ -n "$gone" ] && [ "${KEEPERS_OK:-}" != "1" ]; then
     g reset -q
     echo "STOP: keepers were deleted or renamed. Only the owner may do this. Ask the owner to confirm, then rerun with KEEPERS_OK=1." >&2

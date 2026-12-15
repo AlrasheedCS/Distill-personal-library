@@ -30,3 +30,134 @@ body { --file-line-width: 760px; --line-height-normal: 1.65; }
 .callout[data-callout="ai"] .callout-content { opacity: .9; }
 .callout[data-callout="mine"] { --callout-color: 222, 140, 30; --callout-icon: lucide-user-round; }
 .callout[data-callout="mine"] { background-color: rgba(222,140,30,.08); border-left: 3px solid rgba(222,140,30,.85); }
+
+/* ===== Home v2 and hubs (cssclasses: home-v2 or hub) ===== */
+:is(.home-v2, .hub) { --file-line-width: 860px; --font-text-size: 15px; }
+:is(.home-v2, .hub) .metadata-container, :is(.home-v2, .hub) .inline-title { display: none; }
+:is(.home-v2, .hub) h1 { font-size: 1.7em; font-weight: 650; margin-bottom: .1em; letter-spacing: -.01em; }
+:is(.home-v2, .hub) h2 { font-size: 1.02em; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--text-muted); margin-top: 1.6em; border: 0; }
+:is(.home-v2, .hub) .lede { color: var(--text-muted); }
+/* status line */
+:is(.home-v2, .hub) .callout[data-callout="status"] { background: transparent; border: 0; padding: 0; margin: .2em 0 1em; }
+:is(.home-v2, .hub) .callout[data-callout="status"] .callout-title { display: none; }
+:is(.home-v2, .hub) .callout[data-callout="status"] p { display: flex; gap: .5em; flex-wrap: wrap; margin: 0; }
+:is(.home-v2, .hub) .pill { display: inline-block; padding: .15em .7em; border-radius: 999px; background: var(--background-modifier-hover); color: var(--text-muted); font-size: .88em; }
+:is(.home-v2, .hub) .pill a { color: var(--text-normal); text-decoration: none; }
+:is(.home-v2, .hub) .pill b { color: var(--text-accent); }
+/* tiles + cards: list inside a callout becomes a grid */
+:is(.home-v2, .hub) .callout[data-callout="tiles"], :is(.home-v2, .hub) .callout[data-callout="cards"] { background: transparent; border: 0; padding: 0; box-shadow: none; }
+:is(.home-v2, .hub) .callout[data-callout="tiles"] > .callout-title { display: none; }
+:is(.home-v2, .hub) .callout[data-callout="cards"] > .callout-title { padding: 0 0 .4em; color: var(--text-muted); font-size: .85em; text-transform: uppercase; letter-spacing: .06em; }
+:is(.home-v2, .hub) .callout[data-callout="cards"] > .callout-title .callout-icon { display: none; }
+:is(.home-v2, .hub) .callout[data-callout="tiles"] ul, :is(.home-v2, .hub) .callout[data-callout="cards"] ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; list-style: none; padding: 0; margin: 0; }
+:is(.home-v2, .hub) .callout[data-callout="cards"] ul { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+:is(.home-v2, .hub) .callout[data-callout="tiles"] li, :is(.home-v2, .hub) .callout[data-callout="cards"] li { margin: 0; padding: .8em 1em; border-radius: 12px; background: var(--background-secondary); border: 1px solid var(--background-modifier-border); line-height: 1.4; transition: border-color .15s, transform .15s; }
+:is(.home-v2, .hub) .callout[data-callout="tiles"] li:hover, :is(.home-v2, .hub) .callout[data-callout="cards"] li:hover { border-color: var(--interactive-accent); transform: translateY(-1px); }
+:is(.home-v2, .hub) .callout[data-callout="tiles"] li .list-bullet, :is(.home-v2, .hub) .callout[data-callout="cards"] li .list-bullet,
+:is(.home-v2, .hub) .callout[data-callout="tiles"] li::marker, :is(.home-v2, .hub) .callout[data-callout="cards"] li::marker { display: none; content: ""; }
+:is(.home-v2, .hub) .callout[data-callout="tiles"] li { font-size: 1.02em; }
+:is(.home-v2, .hub) .callout[data-callout="tiles"] li a.internal-link { font-weight: 600; text-decoration: none; }
+:is(.home-v2, .hub) .why { display: block; color: var(--text-faint); font-size: .86em; margin-top: .2em; }
+:is(.home-v2, .hub) .ico { display: inline-block; width: 1.5em; }
+/* folded sections: quieter */
+:is(.home-v2, .hub) .callout[data-callout="fold"] { background: transparent; border: 0; border-top: 1px solid var(--background-modifier-border); border-radius: 0; padding: .5em 0; margin: 0; }
+:is(.home-v2, .hub) .callout[data-callout="fold"] .callout-icon { display: none; }
+:is(.home-v2, .hub) .callout[data-callout="fold"] .callout-title { color: var(--text-muted); font-weight: 500; }
+
+:is(.home-v2, .hub) .back { font-size: .85em; color: var(--text-faint); }
+:is(.home-v2, .hub) .back a { color: var(--text-muted); text-decoration: none; }
+
+/* ===== Note layouts (cssclasses: note-chat, note-find, note-search, note-keeper) ===== */
+:is(.note-chat, .note-find, .note-search, .note-keeper) { --file-line-width: 740px; --font-text-size: 16px; --line-height-normal: 1.65; }
+.note-search { --file-line-width: 820px; }
+:is(.note-chat, .note-find, .note-search, .note-keeper) .inline-title { display: none; }
+:is(.note-chat, .note-find, .note-search, .note-keeper) .metadata-container { font-size: .82em; opacity: .75; transition: opacity .15s; }
+:is(.note-chat, .note-find, .note-search, .note-keeper) .metadata-container:hover { opacity: 1; }
+/* kicker above the title */
+:is(.note-chat, .note-find, .note-search, .note-keeper) h1::before { display: block; font-size: .42em; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--text-faint); margin-bottom: .35em; }
+.note-chat h1::before { content: "Chat"; }
+.note-find h1::before { content: "Find"; }
+.note-search h1::before { content: "Search"; }
+.note-keeper h1::before { content: "Keeper ⭐"; }
+:is(.note-chat, .note-find, .note-search, .note-keeper) h1 { font-size: 1.75em; font-weight: 650; letter-spacing: -.01em; line-height: 1.2; margin-bottom: .4em; }
+/* section headings: quiet labels */
+:is(.note-chat, .note-find, .note-search, .note-keeper) h2 { font-size: .8em; font-weight: 650; letter-spacing: .09em; text-transform: uppercase; color: var(--text-muted); margin-top: 2.2em; padding-top: .8em; border-top: 1px solid var(--background-modifier-border); }
+:is(.note-chat, .note-search) h3 { font-size: 1.05em; font-weight: 600; margin-top: 1.6em; }
+/* the link line: a quiet bar */
+:is(.note-chat, .note-find, .note-search, .note-keeper) .callout[data-callout="link"] { background: var(--background-secondary); border: 0; border-radius: 10px; padding: .5em .9em; font-size: .9em; }
+:is(.note-chat, .note-find, .note-search, .note-keeper) .callout[data-callout="link"] .callout-icon { display: none; }
+:is(.note-chat, .note-find, .note-search, .note-keeper) .callout[data-callout="link"] .callout-title { padding: 0; }
+:is(.note-chat, .note-find, .note-search, .note-keeper) .callout[data-callout="link"] .callout-title-inner { font-weight: 400; color: var(--text-muted); }
+/* main insight / the finding: the first thing you read */
+:is(.note-chat, .note-search) h2[data-heading="Main insight"] + p, .note-keeper h2[data-heading="The finding"] + p { font-size: 1.12em; line-height: 1.55; color: var(--text-normal); }
+/* finds: the post as a card */
+.note-find blockquote { border-left: 3px solid var(--interactive-accent); background: var(--background-secondary); border-radius: 0 10px 10px 0; padding: .7em 1em; font-size: 1.05em; }
+
+/* ===== Compact properties: show only the useful few; hover or tap the box to see all ===== */
+.metadata-container:not(:hover):not(:focus-within) .metadata-property:not([data-property-key="url"]):not([data-property-key="review"]):not([data-property-key="priority"]):not([data-property-key="important"]):not([data-property-key="pinned"]):not([data-property-key="active"]):not([data-property-key="projects"]):not([data-property-key="project"]):not([data-property-key="useful"]):not([data-property-key="goes_to"]):not([data-property-key="ask_again"]):not([data-property-key="last_asked"]):not([data-property-key="tested"]):not([data-property-key="verdict"]) { display: none; }
+.metadata-container:not(:hover):not(:focus-within) .metadata-add-button { display: none; }
+.metadata-container:not(:hover):not(:focus-within)::after { content: "hover or tap for all properties"; display: block; font-size: .75em; color: var(--text-faint); padding: .2em 0 .1em; }
+
+/* back line as a callout: links inside render in reading and editing view */
+.callout[data-callout="back"] { background: transparent; border: 0; padding: 0; margin: 0 0 .6em; box-shadow: none; font-size: .85em; color: var(--text-faint); }
+.callout[data-callout="back"] .callout-title { display: none; }
+.callout[data-callout="back"] .callout-content { padding: 0; }
+.callout[data-callout="back"] p { margin: 0; }
+.callout[data-callout="back"] a { color: var(--text-muted); text-decoration: none; }
+
+/* Home shelf: one featured pick with its reason */
+:is(.home-v2, .hub) .callout[data-callout="shelf"] { background: var(--background-secondary); border: 1px solid var(--background-modifier-border); border-left: 3px solid var(--interactive-accent); border-radius: 12px; padding: 1em 1.2em; margin: .6em 0 1.4em; }
+:is(.home-v2, .hub) .callout[data-callout="shelf"] > .callout-title { padding: 0 0 .2em; color: var(--text-faint); font-size: .78em; text-transform: uppercase; letter-spacing: .09em; }
+:is(.home-v2, .hub) .callout[data-callout="shelf"] > .callout-title .callout-icon { display: none; }
+:is(.home-v2, .hub) .callout[data-callout="shelf"] h3 { font-size: 1.25em; font-weight: 650; margin: .1em 0 .3em; }
+:is(.home-v2, .hub) .callout[data-callout="shelf"] h3 a { text-decoration: none; }
+:is(.home-v2, .hub) .callout[data-callout="shelf"] p { margin: .35em 0; }
+:is(.home-v2, .hub) .callout[data-callout="shelf"] p:last-child { color: var(--text-muted); font-size: .9em; }
+
+/* ===== 2026-11-22: from the Library shelf and Maggie Appleton's Garden ===== */
+/* intro line as a callout (links render in both views) */
+:is(.home-v2, .hub) .callout[data-callout="lede"] { background: transparent; border: 0; padding: 0; margin: 0 0 .8em; box-shadow: none; color: var(--text-muted); }
+:is(.home-v2, .hub) .callout[data-callout="lede"] .callout-title { display: none; }
+:is(.home-v2, .hub) .callout[data-callout="lede"] .callout-content { padding: 0; }
+:is(.home-v2, .hub) .callout[data-callout="lede"] p { margin: 0; }
+/* topic cloud: links as pills */
+:is(.home-v2, .hub) .callout[data-callout="cloud"] { background: transparent; border: 0; padding: 0; margin: .4em 0 1em; box-shadow: none; }
+:is(.home-v2, .hub) .callout[data-callout="cloud"] > .callout-title { padding: 0 0 .3em; color: var(--text-faint); font-size: .78em; text-transform: uppercase; letter-spacing: .09em; }
+:is(.home-v2, .hub) .callout[data-callout="cloud"] > .callout-title .callout-icon { display: none; }
+:is(.home-v2, .hub) .callout[data-callout="cloud"] .callout-content { padding: 0; }
+:is(.home-v2, .hub) .callout[data-callout="cloud"] a.internal-link { display: inline-block; padding: .12em .7em; margin: .16em .1em; border-radius: 999px; background: var(--background-modifier-hover); color: var(--text-normal); font-size: .86em; text-decoration: none; }
+:is(.home-v2, .hub) .callout[data-callout="cloud"] a.internal-link:hover { background: var(--interactive-accent); color: var(--text-on-accent); }
+/* SERIF TITLES (delete this block to go back to the theme's font) */
+:is(.home-v2, .hub, .note-chat, .note-find, .note-search, .note-keeper) h1,
+:is(.home-v2, .hub) .callout[data-callout="shelf"] h3 { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif; font-weight: 600; letter-spacing: 0; }
+/* END SERIF TITLES */
+/* shelf "also" line and reason: quieter */
+:is(.home-v2, .hub) .callout[data-callout="shelf"] strong { color: var(--text-muted); font-weight: 600; }
+
+/* ===== 2026-11-22b: tiles, cards and status written as plain Markdown (no HTML spans) ===== */
+/* a tile or card is:  - **[[link|Title]]** description with [[links]]  */
+:is(.home-v2, .hub) .callout:is([data-callout="tiles"], [data-callout="cards"]) li { color: var(--text-muted); font-size: .88em; line-height: 1.45; }
+:is(.home-v2, .hub) .callout:is([data-callout="tiles"], [data-callout="cards"]) li > strong:first-of-type { display: block; font-size: 1.17em; font-weight: 600; color: var(--text-normal); margin-bottom: .15em; }
+:is(.home-v2, .hub) .callout:is([data-callout="tiles"], [data-callout="cards"]) li a.internal-link { font-weight: inherit; }
+:is(.home-v2, .hub) .callout:is([data-callout="tiles"], [data-callout="cards"]) li > strong:first-of-type a { text-decoration: none; }
+/* status line: plain text with bold counts */
+:is(.home-v2, .hub) .callout[data-callout="status"] p { display: block; color: var(--text-muted); font-size: .92em; }
+:is(.home-v2, .hub) .callout[data-callout="status"] strong { color: var(--text-accent); font-weight: 650; }
+:is(.home-v2, .hub) .callout[data-callout="status"] a { color: var(--text-normal); text-decoration: none; }
+/* readable captions in dark mode: muted instead of faint (about 10:1 instead of 3.2:1) */
+:is(.home-v2, .hub) .why, :is(.home-v2, .hub) .back, .callout[data-callout="back"] { color: var(--text-muted); }
+.metadata-container:not(:hover):not(:focus-within)::after { color: var(--text-muted); }
+:is(.home-v2, .hub) .callout:is([data-callout="shelf"], [data-callout="cloud"]) > .callout-title { color: var(--text-muted); }
+
+/* Home and hubs: no properties box (works in reading and editing view) */
+.workspace-leaf-content:has(.home-v2) .metadata-container,
+.workspace-leaf-content:has(.hub) .metadata-container { display: none !important; }
+/* same pages: no empty band where the file-name title was, in editing view */
+.workspace-leaf-content:has(.home-v2) .inline-title,
+.workspace-leaf-content:has(.hub) .inline-title { display: none !important; }
+
+/* 2026-11-22: long prompts wrap instead of scrolling sideways (pages with cssclass wrap-code) */
+.wrap-code pre, .wrap-code pre code, .wrap-code .HyperMD-codeblock { white-space: pre-wrap !important; word-break: break-word; }
+
+/* 2026-11-22: Home's script markers (%% STATUS:START %% etc.) stay out of sight in editing view; they reappear when the cursor is on that line */
+.markdown-source-view.home-v2 .cm-line:not(.cm-active):has(> .cm-comment) { display: none; }

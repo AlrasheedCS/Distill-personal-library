@@ -1,0 +1,1 @@
+# One chat_id per line: chats from a bulk import whose main insight is still a pasted quote ('Chat excerpt: …'). Known backlog; check_vault.py flags any other chat with a 'Chat excerpt:' insight.

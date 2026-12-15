@@ -14,6 +14,10 @@ The AI layer's catalog: wiki pages, topic maps, outputs and imports. AIs add a l
 
 - [[agent/questions/Open questions]]: open questions from your chats
 
+## Answers
+
+- [[agent/answers/Answers]]: questions you asked about your library, answered from it
+
 ## Outputs and imports
 
 %% Reports, import-candidate lists and drafts in `agent/outputs/`. %%

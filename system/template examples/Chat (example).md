@@ -1,4 +1,6 @@
 ---
+cssclasses:
+- note-chat
 type: chat
 kind: chat
 depth: full
@@ -11,6 +13,8 @@ transcript: ''
 saved: '2025-01-15'
 chatgpt_project: ''
 pinned: false
+active: false
+important: false
 status: kept
 review: ''
 priority: ''

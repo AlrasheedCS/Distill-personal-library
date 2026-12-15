@@ -23,6 +23,10 @@ def fm(text):
     if not yaml: return {}
     try: return yaml.safe_load(text[3:end]) or {}
     except Exception: return None
+try:
+    EXCERPT_BASELINE = {l.strip() for l in open("system/baselines/chat-excerpt-baseline.txt", encoding="utf-8") if l.strip() and not l.startswith("#")}
+except OSError:
+    EXCERPT_BASELINE = set()
 REQUIRED = ["type","kind","source","chat_id","about","main_insight","url","transcript","saved","status"]
 LABEL = re.compile(r"^\s*[-*] (\[(source|inferred|mine|verified)\]|\[\[|\*\*|`)")
 for p in md:
@@ -39,6 +43,8 @@ for p in md:
     if meta.get("type") == "chat" and not meta.get("example"):
         miss = [k for k in REQUIRED if k not in meta]
         if miss: problems.append(f"chat missing {', '.join(miss)}: {p}")
+        if str(meta.get("main_insight", "")).startswith("Chat excerpt:") and str(meta.get("chat_id", "")) not in EXCERPT_BASELINE:
+            problems.append(f"main insight is a pasted quote (write it; see AGENTS 'Main insight rule'): {p}")
         tr = str(meta.get("transcript", ""))
         m = re.search(r"\[\[(.+?)\]\]", tr)
         if m and m.group(1) + ".md" not in paths: problems.append(f"transcript not found for {p}")

@@ -30,4 +30,4 @@ Text only: do not embed images or copy attachments. Keep those in the original c
 Use only this conversation. Don't invent links, decisions or sources. No YAML.
 ```
 
-[[system/Capture chats]] · [[Home]]
+[[system/How to use Distill#Saving chats|Capture chats]] · [[Home]]

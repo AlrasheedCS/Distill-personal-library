@@ -2,6 +2,38 @@
 
 This folder is a knowledge repository, not a software project. It follows Karpathy's LLM-wiki pattern (raw sources → agent-maintained wiki → index + log) with one addition: the human-owned notes stay separate, and nothing enters them without the owner's review.
 
+## Quick reference (read this first; the rest of this file has the details)
+
+**Commands** (run from the vault root):
+| When | Command |
+|---|---|
+| Before and after any change | `bash system/scripts/vgit.sh snapshot <tool> "<what>"` (once, to create the history folder: `vgit.sh init`; first commit in a new chat: ask the owner to allow deletion in the history folder) |
+| After adding or moving notes | `python3 system/scripts/build_index.py` (also status + Launchpad), `build_questions.py`, `build_trails.py` |
+| Before saying you're done | `python3 system/scripts/check_vault.py` |
+| Procedures | Save a chat: [[system/prompts/Save this chat]] · sort captures: [[system/prompts/Sort my inbox]] · feeds and digests: [[sources/feeds/Feeds]] (topics in `system/feeds/feeds.json`) · review finds: [[system/prompts/Review finds]] · a short prompt or tip the owner sends: add it to [[shelves/prompts/Short prompts and tips]] with who said it and the link · monthly check: [[system/prompts/Monthly check]] · questions about the library (ask, brief, compare): [[system/Using AI with Distill#How AIs answer from the library]], saved one per note in `agent/answers/` |
+
+**Done means:**
+1. `check_vault.py` reports no new problems from your files.
+2. Views rebuilt (commands above) if you added, moved or renamed notes.
+3. One entry appended to [[agent/log]]: `## [YYYY-MM-DD] <kind> | <title> (<tool>)`, listing the files.
+4. A "after" snapshot committed.
+5. A one- or two-line report to the owner: what changed, where, what waits for them.
+
+**Stop and ask the owner before:**
+- changing, moving, renaming or deleting anything you didn't create in this task (name the files; one yes covers only that list);
+- adding a chat they didn't ask to save or tick;
+- touching `system/`, `.obsidian/`, this file, Home or any owner folder (`shelves/`, `projects/`, `inbox/`, `sources/finds/`);
+- anything restructural (read [[system/Decisions]] first).
+
+**Home's marked blocks:** `%% STATUS %%` and `%% FOCUS %%` are rewritten by `build_status.py` only; `%% REVISIT %%` (the Worth revisiting shelf) is replaced only by the monthly check or at the owner's request (one featured pick with what it says and why now, plus two or three "also" links with reasons; never chosen by modification date alone). Never edit Home outside those blocks without the owner's OK.
+
+**Never:**
+- edit, move or delete a Keeper (`shelves/keepers/`), Readwise (`sources/readwise/`), a raw transcript (`*/raw/`) or past [[agent/log]] entries;
+- write in the owner's sections: *My highlights*, *My notes and highlights*, `[!mine]` callouts, `review`/`priority`/`important` marks (exception: set `important: true` or `review: to review` when the owner's own capture or message says so, and log it), Home's Scope, [[system/How I like to work]];
+- route anything to your notes vault; add `#sensitive` or send `#sensitive` notes to outside services;
+- change ChatGPT or Claude accounts; publish, push, add a remote, install plugins or set up scheduled jobs unless asked;
+- use plain `git` in the vault, or rewrite history.
+
 ## Start here (any AI: Claude, ChatGPT/Codex, others)
 
 What this vault is for and what belongs in the owner's other vaults (a notes vault and a coding vault): [[system/About Distill]].
@@ -21,58 +53,24 @@ Sign every [[agent/log]] entry with the tool that made it, e.g. `## [YYYY-MM-DD]
 | --- | --- | --- |
 | **Raw sources** — evidence, never edited | `sources/` (full chat transcripts in `sources/chats/<app>/raw/`) | Created on import only. Never rewritten. |
 | **Agent wiki** — derived, machine-maintained | `agent/` | The agent: add and edit freely; delete only with the owner's OK. |
-| **Personal notes** — what the owner actually thinks | `inbox/`, `ideas/`, `questions/`, `topics/`, `projects/`, `prompts/`, `howto/`, dashboards | The owner. Agent edits only on an explicit request for that edit. |
+| **Personal notes** — what the owner actually thinks | `inbox/`, `shelves/ideas/`, `shelves/questions/`, `shelves/topics/`, `projects/`, `shelves/prompts/`, `shelves/howto/`, dashboards | The owner. Agent edits only on an explicit request for that edit. |
 
 `system/`, `.obsidian/` and this file change only during an authorized setup task.
 
 ## Operations
 
-**Ingest** (a ChatGPT or Claude data export)
+Full steps, templates and the chat-note format: [[system/Agent reference#Operations (ingest, query, lint, promote)]]. Read it before an import or a save.
 
-Only chats the owner approves are added. Nothing is imported automatically.
+**Ingest** (an export, or a chat the owner asks to save)
+- Only chats the owner approves: list candidates in `agent/outputs/import-candidates-YYYY-MM-DD.md`, import only ticked ones. Identify chats by `chat_id`, then URL, never title; re-running must not duplicate.
+- Attachments (images, PDFs, spreadsheets, ZIPs, raw JSON) stay outside the vault unless the owner asks for one.
+- Raw text unedited in `sources/chats/<app>/raw/`; one note per chat from [[system/templates/Chat capture]] (code sessions: [[system/templates/Code session]], slim transcript). Very long chats use compact mode.
+- **Main insight rule:** write the sentence the owner would want to retrieve, in your own words; never paste a quote ("Chat excerpt: …"); keep qualifications that change what they'd believe or do; when an action is only reported by the assistant, say who reported it. The property and the section say the same.
+- Leave `## My highlights` empty: the owner's space. Text an AI adds inside an owner's note goes in an `> [!ai]` callout.
+- Prompt, how-to, idea and question candidates go to `agent/outputs/<kind>-candidates/`, never straight to `shelves/`.
+- Then topics, open questions, wiki, [[agent/index]], [[agent/log]].
 
-**Chat attachment default (owner preference):** Save readable notes and full Markdown text transcripts. Do not automatically import photographs, screenshots, generated images, PDFs, spreadsheets, downloads, ZIPs, `.dat` files or raw export JSON into the vault. Keep those in the original chat/export archive outside the vault, and link to the original chat for details. Copy a particular attachment only when the owner specifically requests it. Existing raw text transcripts remain unedited, including historical attachment references.
-0. List every conversation in the export in `agent/outputs/import-candidates-YYYY-MM-DD.md`: one unchecked box per chat with title, date, app, project and a one-line description. Stop and ask the owner to tick the ones to keep. Import only ticked chats; skip the rest without writing their content anywhere in the vault.
-1. Store each conversation unedited in `sources/chats/<app>/raw/` as Markdown, named by title with a short ID suffix. `<app>` is `chatgpt` for ChatGPT and Codex, `claude` for Claude and Claude Code.
-2. Create or update one note per conversation (template: [[system/templates/Chat capture]]). Where it goes, and its `kind`:
-   - Regular chat → `sources/chats/<app>/`, `kind: chat`.
-   - Chat inside a ChatGPT or Claude project → `sources/chats/<app>/projects/<Project name>/`, `kind: project`, `chatgpt_project: <Project name>`, `cssclasses: [project-chat]`.
-   - Claude Code or Codex session → `sources/chats/claude/code/` or `sources/chats/chatgpt/codex/`, `kind: code`, `cssclasses: [code-session]`. **Use [[system/templates/Code session]], not Chat capture** (see "Code sessions" below).
-   Each project folder has a hub note `<Project name>.md` (`type: chat-project`, `cssclasses: [project-chat]`): one line on what the project is for, its uploaded documents by name, a list of its chats (a search block on the folder), and `## Insights across this project`, refreshed when chats are added.
-   The note has with `source` (`chatgpt`, `codex`, `claude` or `claude-code`), the exact original URL, `chat_id`, and `transcript` linking its raw file.
-3. Fill the chat note in this order (template: [[system/templates/Chat capture]]). Right under the title, a link line: `> [!link] [Open in <App>](<url>) · [[<transcript path>|Full transcript]]`. Then the owner's sections:
-   - `## About`: **Started as** (what the chat was first about) and **Turned into** (what it ended up being about; write "same" if it didn't drift). Also set the `about` property to one line.
-   - `## Main insight`: the single most useful takeaway, 1–2 sentences. Also set the `main_insight` property.
-   - `## My highlights`: an empty section (with its hidden `%% … %%` hint) right after Main insight. **The owner's own space: AIs never write, edit or move anything in it.** The same applies to `## My notes and highlights` in project notes. And to `## Scope of this vault` on Home, to [[system/How I like to work]], and to any `> [!mine]` callout anywhere (the owner's comments inside AI-written notes): read them, never edit them unless asked. **Who wrote it:** when an AI adds text inside a note that is mostly the owner's (project notes, Home, To sort, kept how-tos), it goes in an `> [!ai]` callout. When updating a note, keep it exactly as it is.
-   - `## Prompts and answers`: one `###` heading per owner prompt, in order, titled `N. <3–6 word label>`. Under it, the prompt verbatim as a `>` quote (if over ~120 words, quote the first lines, then "… (full prompt in transcript)"), then the condensed answer: a de-bloated version of the reply that keeps **all** substance (every option, approach, tool, list item, step, recommendation, number, decision and caveat; tables when things are compared) and drops filler (greetings, "I'll check…", tool narration, repetition, hedging, source lists). Follow-ups that only tweaked a file get one line on what changed. Skip trivial turns ("thanks", "ok", "continue") and note how many were skipped.
-   - `## More`: everything else, below the owner's sections: `### Other insights`, an `> [!warning]- Unverified` callout for factual claims the assistant made (numbers, dates, studies, quotes, medical/legal/financial specifics) without a cited source, `### Next actions` (explicit ones only), `### Original chat`.
-   **Compact mode** for very long chats (roughly 50+ prompts or 150,000+ characters), set `depth: compact`. After About and Main insight, use instead:
-   - `## End result`: what the chat actually produced or decided by the end: files, setups, final answers, decisions. Concrete.
-   - `## Key insights from the whole chat`: 5–8 bullets drawn from the entire conversation, not just the end.
-   - `## Turning points`: only the 3–6 prompts that changed direction, each as a `>` quote plus its condensed answer. End result and key insights keep the same full substance (every option, list, decision, number).
-   - `## More`, as above. Note how many prompts were not listed. The full transcript stays in `raw/`.
-   Otherwise `depth: full`.
-   When updating an existing note, never delete earlier text: add new prompts to the list and append dated additions under `## More`.
-   **Code sessions** (Claude Code, Codex) use their own lighter format (template [[system/templates/Code session]], example in `system/template examples/`):
-   - Sections: link line · `## About` (**Goal**, **Outcome**: worked / partly / failed) · `## Main insight` · `## My highlights` (owner only) · `## What I asked` (`### N. <label>`, prompt verbatim, then what was done: files changed, commands, result) · `## Decisions` (and why; rejected options) · `## What broke and the fix` · `## Prompts that worked` · `## Where` (repo/folder, files touched, commands worth keeping) · `## More`.
-   - Properties as a chat note, plus `repo`, `outcome` (`worked` / `partly` / `failed`) and `coding_vault` (link to the project in your coding vault, when one exists).
-   - **Slim transcript**: in `raw/`, keep only the owner's messages and the AI's final reply for each turn, verbatim. Leave out tool calls, command output, file contents and diffs. Put this line at the top: `Slim transcript: tool calls, output and diffs omitted. Full session: <url>.`
-   - **Where it belongs**: sessions about the owner's own systems and tools (this vault, plugins, skills, setup) get a full code-session note here. Sessions that build an actual coding project get a short note here (About, Main insight, Outcome, Where) with `coding_vault` linking the project; the project's own notes belong in the your coding vault vault.
-   - **Getting them**: Claude Code: the owner picks sessions; read them from claude.ai, read-only. Codex: from the session files in the owner's `.codex` folder once they connect it, or from an export. Same approval rule as chats: only sessions the owner picks.
-4. Draft reusable prompts found in the owner's own messages into `agent/outputs/prompt-candidates/`, and practical how-tos (setups, workflows, steps that worked) into `agent/outputs/howto-candidates/` using [[system/templates/How-to]] with `tested: false` — never directly into `prompts/` or `howto/`.
-5. Link and synthesize (all in `agent/`):
-   - Set each chat's `topics` to links to AI topic maps in `agent/topics/` (create a map when a new topic appears) and add the chat to that map's list and summary.
-   - Add unresolved questions from the chat to [[agent/questions/Open questions]], under its topic, linking the chat.
-   - Update or create theme pages in `agent/wiki/` when 2+ chats share a pattern.
-   - Draft idea candidates into `agent/outputs/idea-candidates/` (template [[system/templates/Idea]]) and question candidates into `agent/outputs/question-candidates/` (template [[system/templates/Question]]) for the owner to promote into `ideas/` / `questions/`.
-6. Update [[agent/index]], then append to [[agent/log]].
-Re-running an ingest must not create duplicates. Identify chats by `chat_id`, then URL — never by title.
-
-**Query** — answer from [[agent/index]] and wiki pages first, then raw sources. Cite the notes used. File answers worth keeping into `agent/outputs/` and log them.
-
-**Lint** (on request) — report duplicate concepts, contradictions, stale summaries, orphan pages, missing sources and pages grown too broad, into `agent/outputs/`. Include the three-test health check: **retrieval** (can a chat be found by what it was about, months later?), **synthesis** (can an idea be followed across chats via topics, wiki and links?), **maintenance** (would everything still read fine with every community plugin off?). Fix only agent-owned files.
-
-**Promote** (on request) — the owner names an agent note. Ask what part deserves to become *their* knowledge, draft it in plain language in `agent/outputs/`, keep a link to the source, and move it into a personal folder only when told to.
+**Query:** answer from [[agent/index]] and wiki pages first, then raw sources; cite the notes. **Lint** and **Promote:** on request only; see the reference.
 
 ## Owner's marks
 
@@ -103,7 +101,7 @@ Re-running an ingest must not create duplicates. Identify chats by `chat_id`, th
 - **Undo** a bad change by restoring files from an earlier commit (`vgit.sh log --oneline`, `vgit.sh diff`, `vgit.sh restore --source=<commit> -- <path>`), only with the owner's yes. Never rewrite history (`reset --hard`, `rebase`, `push --force`) and never add a remote without the owner's yes.
 - If the history folder isn't reachable (not connected), say so and fall back to `backup.py`. Git also needs the owner to allow deletion in the history folder in each new chat (for its lock files); ask once, at the first commit.
 
-Before any change touching more than a few files: commit first (above); for risky one-off jobs (big imports, mass renames) also run `python3 system/scripts/backup.py <label>` (zips the vault into `agent/backups/`). Show the owner a dry run or one sample first, then apply. After: run `python3 system/scripts/check_vault.py` (must report no problems) `python3 system/scripts/build_index.py` (rebuilds [[system/Index]]) `python3 system/scripts/build_questions.py` (rebuilds [[agent/questions/Questions asked]] and its topic pages) and `python3 system/scripts/build_trails.py` (rebuilds `agent/trails/`); never edit those outputs by hand. Then commit with `vgit.sh snapshot`. Old backups are the owner's to delete.
+Before any change touching more than a few files: commit first (above); for risky one-off jobs (big imports, mass renames) also run `python3 system/scripts/backup.py <label>` (zips the vault into `agent/backups/`). Show the owner a dry run or one sample first, then apply. After: run `python3 system/scripts/check_vault.py` (must report no problems) `python3 system/scripts/build_index.py` (rebuilds [[system/Index]], Home's status counts and [[Launchpad]]) `python3 system/scripts/build_questions.py` (rebuilds [[agent/questions/Questions asked]] and its topic pages) and `python3 system/scripts/build_trails.py` (rebuilds `agent/trails/`); never edit those outputs by hand. Then commit with `vgit.sh snapshot`. Old backups are the owner's to delete.
 
 ## Privacy
 
@@ -119,8 +117,8 @@ Notes tagged `#sensitive` (health, money, family, anything private) are never se
 | [[agent/log]] | Append | | Edit or remove past entries |
 | Chat notes and project hubs `sources/chats/<app>/` (incl. `projects/`, `code/`, `codex/`) | Create for approved chats; append | Rewrite, shorten, rename, move, delete | |
 | Raw transcripts `sources/chats/<app>/raw/` | Create on import | | Edit or delete |
-| **Keepers** `keepers/` (the owner's best-of shelf) | Nothing | Create a new keeper only when the owner says to keep that specific one; draft candidates freely in `agent/outputs/keeper-candidates/` | Edit, move, rename or delete any existing keeper |
-| Owner's folders: `howto/`, `prompts/`, `ideas/`, `questions/`, `topics/`, `projects/`, `inbox/`, `sources/finds/`, homes and dashboards | Nothing | Any change | |
+| **Keepers** `shelves/keepers/` (the owner's best-of shelf) | Nothing | Create a new keeper only when the owner says to keep that specific one; draft candidates freely in `agent/outputs/keeper-candidates/` | Edit, move, rename or delete any existing keeper |
+| Owner's folders: `shelves/howto/`, `shelves/prompts/`, `shelves/ideas/`, `shelves/questions/`, `shelves/topics/`, `projects/`, `inbox/`, `sources/finds/`, homes and dashboards | Nothing | Any change | |
 | `system/`, `.obsidian/`, this file | Nothing | Any change. Once a change is approved, updating the related guides (see "Keeping the vault current") is part of it. | |
 | ChatGPT and Claude accounts | Read | | Any change |
 
@@ -128,24 +126,23 @@ Notes tagged `#sensitive` (health, money, family, anything private) are never se
 - **Proposing.** Suggest a deletion or rework in the chat, or add it to [[agent/outputs/to-delete]] (path + reason) for later. Never act on that list without a fresh yes.
 - Never add a chat to the vault without the owner's approval: either they asked to save that chat, or they ticked it in an import-candidates list. No scheduled or automatic chat imports.
 - **Projects:** a project is a note in `projects/` (template [[system/templates/Project]]). A chat belongs to it through its `projects` property (`['[[projects/<Name>]]']`), never through tags or file names; the project note lists its chats by itself. When saving a chat, check `projects/` for active projects; if the chat clearly belongs to one, say so in the report and set the property only with the owner's OK. Suggest a new project when 3+ chats share a goal.
-- **To sort ([[inbox/to sort]])** is the owner's capture note; the iPhone share sheet and Quick Capture append lines under `## New captures`. AIs sort it only when the owner asks, following [[system/prompts/Sort my inbox]]: propose a place for each line, apply only ticked rows, then tick the line and link where it went. Never edit or move anything above `## New captures`, never delete a capture, archive done lines only with a yes. A captured chat link counts as approval to save that chat, nothing more. At the start of a session an AI may mention how many captures are waiting; it never sorts uninvited.
-- **Keepers (`keepers/`)** hold the owner's final findings across every area (food, cities, writing, coding, AI tools…): best picks, tips, prompts, verdicts. Treat them as the owner's own writing. AIs propose candidates in `agent/outputs/keeper-candidates/` (template [[system/templates/Keeper]], with sources linked) when a chat, search or find reaches a clear final answer, and mention it in their report; a keeper is created in `keepers/` only when the owner says "keep this". Never edit, move, rename or delete an existing keeper, even to fix a typo: suggest the fix instead. `vgit.sh snapshot` refuses to commit a deletion or rename in `keepers/` unless the owner confirmed it (`KEEPERS_OK=1`).
+- **Inbox ([[inbox/Inbox]])** is a board of the owner's captures: one note each in `inbox/captures/` (template [[system/templates/Capture]]). AIs sort them only when the owner asks, following [[system/prompts/Sort my inbox]]: file captures whose `goes_to` the owner set, propose the rest, apply only ticked rows, then set `status: filed` and link the destination. Never delete a capture; original text that was appended to Inbox is copied word for word to `inbox/archive/` before splitting.
+- **Keepers (`shelves/keepers/`)** hold the owner's final findings across every area (food, cities, writing, coding, AI tools…): best picks, tips, prompts, verdicts. Treat them as the owner's own writing. AIs propose candidates in `agent/outputs/keeper-candidates/` (template [[system/templates/Keeper]], with sources linked) when a chat, search or find reaches a clear final answer, and mention it in their report; a keeper is created in `shelves/keepers/` only when the owner says "keep this". Never edit, move, rename or delete an existing keeper, even to fix a typo: suggest the fix instead. `vgit.sh snapshot` refuses to commit a deletion or rename in `shelves/keepers/` unless the owner confirmed it (`KEEPERS_OK=1`).
 - **your notes vault** is also where the owner keeps important, timeless notes and tips. The owner alone decides what goes there: AIs don't route, copy or draft anything for it.
 - ChatGPT and Claude accounts are read-only: never edit, move, archive, unpin, share or message a conversation.
-- **Readwise (`sources/readwise/`)** is synced from Readwise Reader (the owner's highlights: Books, Articles, Tweets, Podcasts). The sync appends new highlights to these files, so **AIs never edit, rename, move or delete anything there**. Read and link to it freely; put syntheses in `agent/` and draft how-tos or ideas into `agent/outputs/` as usual, linking the Readwise note. The folder is skipped by `check_vault.py` and `build_index.py`. The same Readwise library also syncs to the your notes vault vault.
+- **Readwise (`sources/readwise/`)** is synced from Readwise Reader (the owner's highlights: Books, Articles, Tweets, Podcasts). The sync appends new highlights to these files, so **AIs never edit, rename, move or delete anything there**. Read and link to it freely; put syntheses in `agent/` and draft how-tos or ideas into `agent/outputs/` as usual, linking the Readwise note. The folder is skipped by `check_vault.py` and `build_index.py`. The same Readwise library also syncs to your notes vault.
 - Never publish, upload or add a remote. No scheduled jobs or plugin installs unless asked.
 - Don't read unrelated secrets or credentials.
 
 ## What lives where
 
-- **Scope:** AI chats, AI searches and research, research papers and reports (`sources/papers/`, template [[system/templates/Paper]]), and finds from X or the web. General reading and the owner's own writing belong in your notes vault.
-- **Finds** (posts, threads, repos, pages from the owner's feed, mostly X, kept for their projects, workflows and setups) go in `sources/finds/`, one note each (template [[system/templates/Find]], hub [[sources/finds/Finds]]): `type: find`, exact URL without tracking parameters, author, `## The post` with the captured text **word for word** as a quote, `## My take` (the owner's own words from the capture, then owner-only), and one `> [!ai] Why it matters` box. Never invent a post's text: if only a link or title was captured, say so (X links can't be opened by AIs). A find joins a project through `projects`, like chats; the project note lists its finds and keeps `## Ideas`, where AI-proposed ideas stay in an `[!ai]` box until the owner accepts them. Finds come in through To sort (or when handed over); filing one needs the owner's tick like any capture.
-- **Searches are not chats.** Research the owner ran with AI search tools (Grok or ChatGPT searching X and the web, deep-research reports) and saved elsewhere (e.g. Apple Notes) goes in `sources/searches/`: the original text unchanged in `sources/searches/raw/`, plus one search note (`type: search`, `kind: search`, compact layout: About, Main insight, End result, Key insights, one section per output). No chat link; record `origin` (where it was saved), `search_by`, and `project` / `destination` if it belongs to a project (e.g. your coding vault). Flag outputs that look like they researched the wrong thing.
-
-- Chats with AI — everyday questions, life research, building this vault — go in `sources/chats/chatgpt/` (ChatGPT, Codex) or `sources/chats/claude/` (Claude, Claude Code). Beyond the app, classify them with `topics`, not more folders. Each app has a hub: [[ChatGPT home]], [[Claude home]].
-- A question being researched (for life or for knowledge) is a note in `questions/`; its sources link to it.
-- Practical know-how — how something was set up, a workflow that worked — becomes a note in `howto/` once the owner keeps it.
-- Deep research and article writing live in a separate vault, not here.
+- **Scope:** AI chats, AI searches and research, research papers and reports, and finds from X or the web. General reading and the owner's own writing belong in your notes vault; deep research and article writing in another vault.
+- **Chats:** `sources/chats/chatgpt/` (ChatGPT, Codex), `sources/chats/claude/` (Claude, Claude Code), `sources/chats/grok/`. Classify with `topics`, not folders. Hubs: [[ChatGPT home]], [[Claude home]], [[Grok home]].
+- **Searches are not chats:** AI search outputs and research reports go in `sources/searches/` (original in `raw/`), including Grok search and bot outputs. **Filing rules for everything that comes in live in one place:** [[system/prompts/Sort my inbox]]. Skills and other pages point there.
+- **Finds** (posts, threads, repos from the feed): `sources/finds/`, one note each from [[system/templates/Find]]. The post's text **word for word**; never invent it (AIs can't open X links: when sorting bare X links, remind the owner to extract them with Grok, see [[system/prompts/Sort my inbox]]). One `category` from the fixed lists; tool kinds per [[shelves/howto/AI tool types]]. Never set `useful`. Filing rules and category lists: [[system/Agent reference#What lives where]].
+- **Papers** (papers, reports, preprints): `sources/papers/`, one note each from [[system/templates/Paper]]. The AI summary goes in the `[!ai]` box, every line labelled; *My highlights* is the owner's.
+- **Quotes and excerpts** don't become finds: append word for word, with who and where, to [[sources/finds/Quotes and excerpts]].
+- **Questions** being researched: `shelves/questions/`. **How-tos** once the owner keeps them: `shelves/howto/`. **Short prompts and tips** the owner sends: [[shelves/prompts/Short prompts and tips]], with who said it.
 
 ## Keeping the vault current
 
@@ -153,9 +150,9 @@ Update these in the **same task** as the change, never later:
 
 | When you change… | Also update |
 | --- | --- |
-| Folders, workflows, homes or how chats get in | [[system/How this vault works]], [[Start here]], [[system/Capture chats]], `README.txt`, [[system/Features]], this file |
+| Folders, workflows, homes or how chats get in | [[system/How this vault works]], [[system/How to use Distill#Getting set up|Start here]], [[system/How to use Distill#Saving chats|Capture chats]], `README.md`, [[system/How this vault works#Features|Features]], this file |
 | Properties or note layout | [[system/Property guide]], the matching example in `system/template examples/`, `.obsidian/types.json`, `system/templates/`, [[system/prompts/Save this chat]], [[system/prompts/Archive this chat]], affected `.base` views, the example notes |
-| Plugins, theme or settings | [[system/Setup and appearance]], [[Start here]], [[system/Features]] |
+| Plugins, theme or settings | [[system/How this vault works#Setup and appearance|Setup and appearance]], [[system/How to use Distill#Getting set up|Start here]], [[system/How this vault works#Features|Features]] |
 | Anything the Claude save skill relies on (paths, layout, properties) | Tell the owner the *save-chat-to-vault* skill needs updating; it lives outside the vault |
 | Any save, import or new agent page | [[agent/index]], then [[agent/log]] |
 | Finishing open work, or any structural change | **State** and **Open work** in [[system/Handoff]]; a line in [[system/Decisions]] when a decision was made |

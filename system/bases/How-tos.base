@@ -1,24 +1,29 @@
 filters:
   and:
-  - file.inFolder("howto")
-  - file.ext == "md"
-  - type == "howto"
-  - example != true
+    - file.inFolder("shelves/howto")
+    - file.ext == "md"
+    - type == "howto"
+    - example != true
 properties:
   file.name:
     displayName: How-to
 views:
-- type: table
-  name: All how-tos
-  order: &id001
-  - file.name
-  - tested
-  - status
-  - topics
-  - saved
-- type: table
-  name: Not tested yet
-  order: *id001
-  filters:
-    and:
-    - tested != true
+  - type: table
+    name: All how-tos
+    order:
+      - file.name
+      - tested
+      - status
+      - topics
+      - saved
+  - type: table
+    name: Not tested yet
+    filters:
+      and:
+        - tested != true
+    order:
+      - file.name
+      - tested
+      - status
+      - topics
+      - saved

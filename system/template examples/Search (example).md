@@ -1,4 +1,6 @@
 ---
+cssclasses:
+- note-search
 type: search
 kind: search
 source: ai-search

@@ -2,6 +2,7 @@
 type: chat
 kind: code
 cssclasses:
+- note-chat
 - code-session
 depth: full
 source: claude-code
@@ -16,7 +17,9 @@ repo: ''
 outcome: ''
 coding_vault: ''
 pinned: false
-status: inbox
+active: false
+important: false
+status: distilled
 review: ''
 priority: ''
 topics: []

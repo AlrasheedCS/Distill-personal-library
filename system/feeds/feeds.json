@@ -1,0 +1,24 @@
+{
+  "model": "grok-4",
+  "notes": "Topics for the optional X digests (system/scripts/x_feed_digest.py). Each topic searches X over the last lookback_days. 'handles' (max 20 per search; longer lists are split into batches of 20) limits the search to those accounts; leave it empty to search all of X. Check the xAI docs for the current model name. Edit freely, or ask an AI to.",
+  "topics": [
+    {
+      "id": "ai-coding",
+      "name": "AI coding and agents",
+      "focus": "Concrete workflows, setups, prompts and tools people actually use with coding agents, with results or failures. Skip hype, launches without detail, and engagement bait.",
+      "handles": [],
+      "also_all_x": true,
+      "lookback_days": 7,
+      "schedule": "weekly"
+    },
+    {
+      "id": "ideas",
+      "name": "Ideas worth trying",
+      "focus": "Surprising, specific ideas for projects, tools or workflows that a curious builder could try this month. Prefer firsthand experiments with real detail.",
+      "handles": [],
+      "also_all_x": true,
+      "lookback_days": 30,
+      "schedule": "monthly"
+    }
+  ]
+}

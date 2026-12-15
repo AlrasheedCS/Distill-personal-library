@@ -1,13 +1,26 @@
 ---
+cssclasses:
+- hub
 type: project
+about: ''
 saved: '{{date:YYYY-MM-DD}}'
 status: active
+rank: ''
+now: false
 topics: []
 projects: []
 example: false
 ---
 
 # {{title}}
+
+> [!back]
+> ← [[Home]] · [[projects/Projects|Projects]]
+
+> [!cards] Start with these
+> - **[[<note>|<title>]]** why to read it first
+
+%% 3–5 notes to read first, each with a one-line reason. Keep it short; the automatic lists below hold the rest. %%
 
 ## Outcome
 
@@ -50,15 +63,17 @@ views:
     direction: DESC
 ```
 
-## Chats in this project
+## Chats and searches in this project
 
-%% Any chat whose `projects` property links this note shows up here automatically. %%
+%% Any chat or search whose `projects` property links this note shows up here automatically. %%
 
 ```base
 filters:
   and:
   - file.hasLink(this.file)
-  - type == "chat"
+  - or:
+    - type == "chat"
+    - type == "search"
 properties:
   file.name:
     displayName: Chat
@@ -68,7 +83,7 @@ properties:
     displayName: From
 views:
 - type: table
-  name: Chats in this project
+  name: Chats and searches
   order:
   - file.name
   - about

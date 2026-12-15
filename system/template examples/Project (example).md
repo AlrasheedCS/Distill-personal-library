@@ -1,7 +1,12 @@
 ---
+cssclasses:
+- hub
 type: project
+about: 'A reliable weekly loaf, researched with AI'
 saved: '2025-01-10'
-status: active
+status: paused
+rank: ''
+now: false
 topics: []
 projects: []
 example: true

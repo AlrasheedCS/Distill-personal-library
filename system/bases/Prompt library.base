@@ -1,6 +1,6 @@
 filters:
   and:
-  - file.inFolder("prompts")
+  - file.inFolder("shelves/prompts")
   - file.ext == "md"
   - type == "prompt"
   - example != true

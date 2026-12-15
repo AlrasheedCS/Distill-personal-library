@@ -2,6 +2,7 @@
 type: chat
 kind: code
 cssclasses:
+- note-chat
 - code-session
 depth: full
 source: claude-code
@@ -16,6 +17,8 @@ repo: 'example/photo-renamer'
 outcome: worked
 coding_vault: ''
 pinned: false
+active: false
+important: false
 status: kept
 review: ''
 priority: ''

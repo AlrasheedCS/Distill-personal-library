@@ -19,7 +19,13 @@ def meta_and_body(t):
 def first_line(body):
     for l in body.split("\n"):
         l = l.strip()
-        if l and not l.startswith(("#", ">", "!", "```", "|", "---", "[[")): return l[:120]
+        if l and not l.startswith(("#", ">", "!", "```", "|", "---", "[[", "<span", "%%")):
+            l = re.sub(r"<[^>]+>", "", l)
+            if len(l) > 120:
+                cut = l[:120]
+                if cut.count("[[") > cut.count("]]"): cut = cut[:cut.rfind("[[")].rstrip(" ·—-")
+                l = cut + "…"
+            return l
     return ""
 groups = {}
 for p in sorted(glob.glob("**/*.md", recursive=True)):
@@ -42,3 +48,4 @@ print(f"Index rebuilt: {sum(len(v) for v in groups.values())} notes.")
 # Also refresh the small status counts shown on Home.
 import subprocess, sys, os
 subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "build_status.py")])
+subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "build_launchpad.py")])

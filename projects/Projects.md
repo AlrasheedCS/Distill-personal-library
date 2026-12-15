@@ -1,4 +1,17 @@
+---
+cssclasses:
+- hub
+---
+
 # Projects
+
+> [!back]
+> ← [[Home]] · [[Launchpad]]
+
+<span class="lede">What am I working on, and what feeds it?</span>
+
+> [!tiles]
+> - **🏛 [[projects/Improve this vault|Improve this vault]]** A starter project: ideas and changes for the vault itself
 
 Use local project notes for outcomes and next actions. Keep source files in sources, linked from here.
 

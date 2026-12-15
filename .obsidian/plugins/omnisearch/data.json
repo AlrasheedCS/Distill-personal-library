@@ -1,8 +1,12 @@
 {
-  "useCache": true,
+  "useCache": false,
   "hideExcluded": false,
   "recencyBoost": "0",
-  "downrankedFoldersFilters": [],
+  "downrankedFoldersFilters": [
+    "agent/",
+    "system/",
+    "sources/readwise/"
+  ],
   "ignoreDiacritics": true,
   "ignoreArabicDiacritics": false,
   "indexedFileTypes": [],
@@ -33,7 +37,16 @@
   "weightH2": 5,
   "weightH3": 4,
   "weightUnmarkedTags": 2,
-  "weightCustomProperties": [],
+  "weightCustomProperties": [
+    {
+      "name": "about",
+      "weight": 8
+    },
+    {
+      "name": "main_insight",
+      "weight": 6
+    }
+  ],
   "httpApiEnabled": false,
   "httpApiPort": "51361",
   "httpApiNotice": true,

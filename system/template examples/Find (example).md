@@ -1,13 +1,21 @@
 ---
+cssclasses:
+- note-find
 type: find
 kind: find
 source: web
+find_type: post
+area: Other
+category: ''
+useful: ''
 author: 'Example Author'
 url: 'https://example.com/a-tiny-inbox'
 about: 'Keep one inbox and sort it once a week'
 published: unknown
 saved: '2025-01-22'
 captured_via: share sheet
+found_via: ''
+important: false
 projects: ['[[system/template examples/Project (example)]]']
 topics: []
 status: filed
